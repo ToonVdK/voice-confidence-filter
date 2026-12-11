@@ -1,0 +1,40 @@
+audio:
+  dsp_sr: 24000
+  asr_sr: 16000
+  target_lufs: -16.0
+  room_tone_duration_s: 1.0
+
+detection:
+  backend: "crisperwhisper"   # "crisperwhisper" or "whisper_timestamped"
+  model_size: "turbo"         # "turbo", "medium", or "large" (8GB VRAM friendly: turbo/medium)
+  language: "en"
+  min_pause_s: 0.65           # Silent gaps longer than this are compressed
+  vad_threshold: 0.5
+  filler_tokens:
+    - "[UH]"
+    - "[UM]"
+    - "uh"
+    - "um"
+    - "uhm"
+    - "er"
+    - "erm"
+    - "ah"
+
+fluency:
+  target_pause_s: 0.30        # Natural breathing pause length after compression
+  crossfade_ms: 20.0          # Raised-cosine (Hann) crossfade duration
+  zero_crossing_pad_ms: 10.0  # Search window around cut points for nearest zero-crossing
+  filler_pad_ms: 15.0         # Small margin around filler boundaries
+
+prosody:
+  f0_shift_semitones: -0.7    # Subtle downward shift (-0.5 to -1.0 st)
+  f0_min_hz: 75.0
+  f0_max_hz: 400.0
+  speed_factor: 1.07          # Mild speaking-rate boost (1.05x - 1.10x)
+  damp_uptalk: true           # Dampen rising pitch contours at phrase endings
+  uptalk_window_s: 0.35       # Tail window before pauses to check for rising F0
+  uptalk_slope_thresh_st: 1.5 # Semitone rise threshold to trigger dampening
+  comp_threshold_db: -22.0    # Gentle dynamic range compression threshold
+  comp_ratio: 2.0             # Compression ratio (keeps trailing phrase endings audible)
+  comp_attack_ms: 15.0
+  comp_release_ms: 150.0
